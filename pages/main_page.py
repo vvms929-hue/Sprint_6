@@ -17,6 +17,7 @@ class MainPage(BasePage):
         self.click(MainPageLocators.BOTTOM_ORDER_BUTTON)
 
     # точка входа в заказ: 'top' или 'bottom'
+    @allure.step("Нажимаем кнопку «Заказать»: {position}")
     def click_order_button(self, position):
         if position == "top":
             self.click_top_order_button()

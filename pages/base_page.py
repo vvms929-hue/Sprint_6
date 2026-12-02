@@ -15,32 +15,40 @@ class BasePage:
     def open(self, url):
         self.driver.get(url)
 
+    @allure.step("Ждём появления элемента {locator}")
     def find_visible(self, locator, timeout=10):
         return WebDriverWait(self.driver, timeout).until(
             expected_conditions.visibility_of_element_located(locator)
         )
 
+    @allure.step("Кликаем по элементу {locator}")
     def click(self, locator, timeout=10):
         WebDriverWait(self.driver, timeout).until(
             expected_conditions.element_to_be_clickable(locator)
         ).click()
 
+    @allure.step("Вводим {text} в поле {locator}")
     def send_keys(self, locator, text):
         self.find_visible(locator).send_keys(text)
 
+    @allure.step("Получаем текст элемента {locator}")
     def get_text(self, locator):
         return self.find_visible(locator).text
 
+    @allure.step("Прокручиваем страницу до элемента {locator}")
     def scroll_to(self, locator):
         element = self.driver.find_element(*locator)
         self.driver.execute_script("arguments[0].scrollIntoView();", element)
 
+    @allure.step("Проверяем, что элемент {locator} отображается")
     def is_displayed(self, locator):
         return self.find_visible(locator).is_displayed()
 
+    @allure.step("Получаем адрес текущей страницы")
     def get_current_url(self):
         return self.driver.current_url
 
+    @allure.step("Подставляем {value} в локатор {locator}")
     def format_locator(self, locator, value):
         method, template = locator
         return method, template.format(value)
